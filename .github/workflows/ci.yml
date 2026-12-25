@@ -1,0 +1,82 @@
+name: SPOTZA CI & Security Checks
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck, Lint, SQL, Secret Scan, Tests, Audit & Build
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: test
+      SPOTZA_REQUIRE_ADMIN_MFA: 'true'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: TypeScript typecheck
+        run: bun run typecheck
+
+      - name: Static code & security lint
+        run: bun run lint
+
+      - name: SQL migration validation
+        run: bun run validate:migrations
+
+      - name: Secret scan
+        run: bun run scan:secrets
+
+      - name: Run unit & integration test suite
+        run: bun test
+
+      - name: Run System 01 & Release 1 security suite
+        run: bun run test:security
+
+      - name: Dependency security audit
+        run: bun audit
+
+      - name: Production frontend build
+        run: bun run build
+
+  staging-integration:
+    name: Staging Live Integration (Gated)
+    needs: verify
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/release/')
+    runs-on: ubuntu-latest
+    env:
+      STAGING_SUPABASE_URL: ${{ secrets.STAGING_SUPABASE_URL }}
+      STAGING_SERVICE_ROLE_KEY: ${{ secrets.STAGING_SERVICE_ROLE_KEY }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Install dependencies (frozen lockfile)
+        run: bun install --frozen-lockfile
+
+      - name: Run staging-gated live integration tests
+        if: env.STAGING_SUPABASE_URL != '' && env.STAGING_SERVICE_ROLE_KEY != ''
+        run: bun test tests/stagingIntegration.test.ts
+
+      - name: Notice when staging credentials are not configured
+        if: env.STAGING_SUPABASE_URL == '' || env.STAGING_SERVICE_ROLE_KEY == ''
+        run: echo "STAGING VERIFICATION PENDING — configure STAGING_SUPABASE_URL and STAGING_SERVICE_ROLE_KEY repository secrets to enable live DB checks."

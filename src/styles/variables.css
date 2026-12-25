@@ -1,0 +1,17 @@
+:root {
+  /* Official SPOTZA Brand Colors */
+  --spotza-emerald: #20c982;
+  --spotza-deep-forest: #102d25;
+  --spotza-secondary-green: #174737;
+  --spotza-mint: #ddf7ea;
+  --spotza-warm-white: #f8faf8;
+  --spotza-white: #ffffff;
+  --spotza-text-primary: #19231f;
+  --spotza-text-secondary: #728078;
+
+  /* Structural Surface & Border Tokens */
+  --spotza-border-subtle: rgba(16, 45, 37, 0.1);
+
+  /* Typography */
+  --spotza-font-sans: 'Manrope', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

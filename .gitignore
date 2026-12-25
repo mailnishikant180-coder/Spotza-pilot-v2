@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+
+# Build artifacts
+dist/
+build/
+coverage/
+.vite/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.local
+.env.*.local
+.env*
+!.env.example
+
+# Logs and temporary files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+tmp/
+temp/
+.cache/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+Desktop.ini
+._*
+
+# Editor / IDE files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Local databases, SQL dumps, secrets & credentials
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.pem
+*.key
+*.p12
+*.pfx
+*service-account*.json
+.credentials*
+
+# Workspace internals & local backup archives
+.aistudio/
+SPOTZA-*-BACKUP.zip
+
