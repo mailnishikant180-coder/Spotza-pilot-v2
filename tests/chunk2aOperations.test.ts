@@ -394,8 +394,8 @@ describe('SPOTZA Chunk 2A: Migration 0017 RLS, Triggers & Security Audit', () =>
   it('preserves Chunk 1 navigation, Admin IAM boundaries, and Authoritative Commission Engine behavior', () => {
     expect(DRIVER_NAV_ITEMS.length).toBe(8);
     expect(OWNER_NAV_ITEMS.length).toBe(8);
-    expect(getOperatorNavItems(false).length).toBe(11);
-    expect(getOperatorNavItems(true).length).toBe(11);
+    expect(getOperatorNavItems(false).length).toBe(12);
+    expect(getOperatorNavItems(true).length).toBe(12);
 
     // Chunk 2B IAM route placeholder must remain untouched in AppRouter
     expect(ROUTER_TSX).toContain('Admin Identity & Access Management');

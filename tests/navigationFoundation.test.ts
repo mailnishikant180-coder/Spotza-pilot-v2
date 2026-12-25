@@ -72,12 +72,12 @@ describe('SPOTZA Chunk 1: Role-Based Navigation & Admin Permission Foundation', 
     }
   });
 
-  it('defines the 11 required Operator / Business Partner navigation entries for /partner and /business aliases', () => {
+  it('defines the 12 required Operator / Business Partner navigation entries for /partner and /business aliases', () => {
     const partnerItems = getOperatorNavItems(false);
     const businessItems = getOperatorNavItems(true);
 
-    expect(partnerItems.length).toBe(11);
-    expect(businessItems.length).toBe(11);
+    expect(partnerItems.length).toBe(12);
+    expect(businessItems.length).toBe(12);
 
     const expectedLabels = [
       'Overview',
@@ -88,12 +88,22 @@ describe('SPOTZA Chunk 1: Role-Based Navigation & Admin Permission Foundation', 
       'Bookings',
       'Pricing & Availability',
       'Earnings & Settlements',
+      'SISM Bay Generator',
       'Complaints & Disputes',
       'Integrations',
       'Settings',
     ];
     expect(partnerItems.map((i) => i.label)).toEqual(expectedLabels);
     expect(businessItems.map((i) => i.label)).toEqual(expectedLabels);
+
+    const sismPartner = partnerItems.find(
+      (i) => i.id === 'operator-sism-bay-generator'
+    );
+    const sismBusiness = businessItems.find(
+      (i) => i.id === 'operator-sism-bay-generator'
+    );
+    expect(sismPartner?.path).toBe('/partner/sism/bay-generator');
+    expect(sismBusiness?.path).toBe('/business/sism/bay-generator');
 
     for (const item of partnerItems) {
       expect(item.path.startsWith(BUSINESS_ROUTES.DASHBOARD)).toBe(true);

@@ -8,6 +8,7 @@ import {
   CalendarCheck2,
   CarFront,
   Compass,
+  Grid3x3,
   HardDrive,
   HelpCircle,
   Home,
@@ -187,7 +188,7 @@ export const OWNER_NAV_ITEMS: readonly RoleNavItem[] = [
 ] as const;
 
 /**
- * 3. Operator / Business Partner Navigation Items (11 required entries)
+ * 3. Operator / Business Partner Navigation Items (12 required entries)
  * Resolves paths dynamically against `/partner` or `/business` alias namespace.
  */
 export function getOperatorNavItems(isBusinessAlias: boolean): readonly RoleNavItem[] {
@@ -268,6 +269,16 @@ export function getOperatorNavItems(isBusinessAlias: boolean): readonly RoleNavI
         ? BUSINESS_ROUTES.ALIAS_EARNINGS
         : BUSINESS_ROUTES.EARNINGS,
       icon: Wallet,
+      section: 'operations',
+    },
+    {
+      id: 'operator-sism-bay-generator',
+      label: 'SISM Bay Generator',
+      shortLabel: 'Bay Plan',
+      path: isBusinessAlias
+        ? BUSINESS_ROUTES.ALIAS_SISM_BAY_GENERATOR
+        : BUSINESS_ROUTES.SISM_BAY_GENERATOR,
+      icon: Grid3x3,
       section: 'operations',
     },
     {

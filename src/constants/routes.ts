@@ -80,6 +80,7 @@ export const BUSINESS_ROUTES = {
   EARNINGS: '/partner/earnings',
   COMPLAINTS: '/partner/complaints',
   INTEGRATIONS: '/partner/integrations',
+  SISM_BAY_GENERATOR: '/partner/sism/bay-generator',
   PROFILE: '/partner/profile',
   ALIAS_DASHBOARD: '/business',
   ALIAS_FACILITIES: '/business/facilities',
@@ -91,6 +92,7 @@ export const BUSINESS_ROUTES = {
   ALIAS_EARNINGS: '/business/earnings',
   ALIAS_COMPLAINTS: '/business/complaints',
   ALIAS_INTEGRATIONS: '/business/integrations',
+  ALIAS_SISM_BAY_GENERATOR: '/business/sism/bay-generator',
   ALIAS_PROFILE: '/business/profile',
 } as const;
 

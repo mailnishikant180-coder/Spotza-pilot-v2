@@ -86,6 +86,11 @@ const StaffManagementPage = lazy(() =>
     default: m.StaffManagementPage,
   }))
 );
+const SismBayGeneratorPage = lazy(() =>
+  import('@/src/pages/business-partner/SismBayGeneratorPage').then((m) => ({
+    default: m.SismBayGeneratorPage,
+  }))
+);
 const PricingAndAvailabilityPage = lazy(() =>
   import('@/src/components/host/PricingAndAvailabilityPage').then((m) => ({
     default: m.PricingAndAvailabilityPage,
@@ -310,6 +315,7 @@ function renderOperatorRoutes() {
         element={<ComplaintsManagementPage roleScope="operator" />}
       />
       <Route path="integrations" element={<PartnerIntegrationsPage />} />
+      <Route path="sism/bay-generator" element={<SismBayGeneratorPage />} />
       <Route path="profile" element={<BusinessProfile />} />
       <Route path="*" element={<NotFoundPage />} />
     </>
